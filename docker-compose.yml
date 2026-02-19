@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: cloud-native-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-nestjs}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-nestjs123}
+      POSTGRES_DB: ${DB_NAME:-cloud_native_db}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - cloud-native-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nestjs} -d ${DB_NAME:-cloud_native_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # NestJS Application
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.dev  # Utilise Dockerfile.dev pour le développement
+    container_name: cloud-native-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_USER: ${DB_USER:-nestjs}
+      DATABASE_PASSWORD: ${DB_PASSWORD:-nestjs123}
+      DATABASE_NAME: ${DB_NAME:-cloud_native_db}
+    volumes:
+      # Pour le développement uniquement - hot reload
+      - ./app/src:/app/src
+      - ./app/test:/app/test
+    ports:
+      - "3000:3000"
+    networks:
+      - cloud-native-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Adminer (Interface web pour PostgreSQL) - Optionnel
+  adminer:
+    image: adminer:4-standalone
+    container_name: cloud-native-adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha
+    ports:
+      - "8080:8080"
+    networks:
+      - cloud-native-network
+    depends_on:
+      - postgres
+
+networks:
+  cloud-native-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

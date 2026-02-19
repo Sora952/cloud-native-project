@@ -84,9 +84,9 @@ make help
 ### 🔄 Phase 2 : Application NestJS (En cours)
 - [x] Projet NestJS initialisé
 - [x] Endpoints health/ready
-- [ ] CRUD API (users, posts)
-- [ ] Connexion PostgreSQL avec TypeORM
-- [ ] Validation DTOs
+- [x] CRUD API (users, posts)
+- [x] Connexion PostgreSQL avec TypeORM
+- [x] Validation DTOs
 - [ ] Tests unitaires et e2e
 - [ ] Swagger documentation
 
