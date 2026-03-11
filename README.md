@@ -1,3 +1,12 @@
+URI Ingress pour K8s : http://myapi.nestjs.local/api
+
+Documentation/roadmap générée par IA ci dessous (Les phases d'apprentissage ne sont pas dans l'ordre réelle)
+
+Informations : 
+
+- Le projet partie nest et postgres ont été générée par IA
+- Le but étant d'apprendre la partie Devops/cloud principalement, la partie déjà maitrisée coté API à été réduite au strict minimum fonctionnel pour permettre d'avoir une base pour les déploiements
+
 # Cloud Native Project - Learning DevOps 🚀
 
 Projet d'apprentissage DevOps avec une stack cloud-native complète : Docker, Kubernetes, Terraform, CI/CD, et observabilité.
@@ -5,18 +14,21 @@ Projet d'apprentissage DevOps avec une stack cloud-native complète : Docker, Ku
 ## 🛠 Stack Technologique
 
 ### Backend
+
 - **NestJS** - Framework Node.js pour API REST
 - **PostgreSQL** - Base de données relationnelle
 - **TypeORM/Prisma** - ORM (à implémenter)
 
 ### DevOps & Infrastructure
+
 - **Docker** - Containerisation
-- **Kubernetes** - Orchestration (GKE sur GCP)
+- **Kubernetes** - Orchestration (Kind en local) (GKE sur GCP)
 - **Terraform** - Infrastructure as Code
 - **GitHub Actions** - CI/CD
 - **ArgoCD** - GitOps (à venir)
 
 ### Observabilité
+
 - **Prometheus** - Métriques
 - **Grafana** - Visualisation
 - **Loki** - Logs centralisés
@@ -25,6 +37,7 @@ Projet d'apprentissage DevOps avec une stack cloud-native complète : Docker, Ku
 ## 🚀 Quick Start
 
 ### Prérequis
+
 - Docker & Docker Compose
 - Node.js 20+
 - Make (optionnel)
@@ -49,6 +62,7 @@ curl http://localhost:3000/health
 ```
 
 ### URLs disponibles
+
 - **API NestJS** : http://localhost:3000
 - **Adminer** (DB UI) : http://localhost:8080
 - **PostgreSQL** : localhost:5432
@@ -75,6 +89,7 @@ make help
 ## 📚 Parcours d'Apprentissage
 
 ### ✅ Phase 1 : Docker (Complété)
+
 - [x] Dockerfile multi-stage pour production
 - [x] Dockerfile.dev pour développement
 - [x] Docker Compose avec PostgreSQL
@@ -82,6 +97,7 @@ make help
 - [x] Volumes pour hot-reload
 
 ### 🔄 Phase 2 : Application NestJS (En cours)
+
 - [x] Projet NestJS initialisé
 - [x] Endpoints health/ready
 - [x] CRUD API (users, posts)
@@ -91,6 +107,7 @@ make help
 - [ ] Swagger documentation
 
 ### 📋 Phase 3 : Terraform + GCP
+
 - [ ] Setup projet GCP
 - [ ] VPC avec Terraform
 - [ ] Cloud SQL (PostgreSQL)
@@ -98,6 +115,7 @@ make help
 - [ ] Container Registry
 
 ### ☸️ Phase 4 : Kubernetes Local
+
 - [ ] Installation Minikube/Kind
 - [ ] Manifests K8s (Deployment, Service, ConfigMap, Secret)
 - [ ] Ingress NGINX
@@ -105,6 +123,7 @@ make help
 - [ ] Horizontal Pod Autoscaler
 
 ### 📊 Phase 5 : Observabilité
+
 - [ ] Prometheus pour métriques
 - [ ] Grafana dashboards
 - [ ] Loki pour logs
@@ -112,6 +131,7 @@ make help
 - [ ] Alerting rules
 
 ### 🔄 Phase 6 : CI/CD
+
 - [ ] GitHub Actions pipeline
 - [ ] Tests automatisés
 - [ ] Build et push Docker images
@@ -119,6 +139,7 @@ make help
 - [ ] ArgoCD pour GitOps
 
 ### ☁️ Phase 7 : Production sur GKE
+
 - [ ] Provision GKE avec Terraform
 - [ ] Migration de l'app vers GKE
 - [ ] Cloud Load Balancer

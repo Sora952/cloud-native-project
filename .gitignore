@@ -21,6 +21,7 @@ logs/
 # Environment variables
 # =========================
 .env
+.k8s/postgres-secret.yml
 
 # =========================
 # OS
